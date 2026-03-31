@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você 🌹</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Courier+Prime&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Playfair Display',serif;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* fundo forte */
+body::before{
+  content:"";
+  position:fixed;
+  width:100%;height:100%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(0,200,255,0.25), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(255,0,0,0.25), transparent 40%);
+  animation:pulseBg 4s infinite alternate;
+  pointer-events:none;
+}
+@keyframes pulseBg{0%{opacity:.6}100%{opacity:1}}
+
+/* chuva */
+.rose-rain{
+  position:fixed;
+  width:100%;height:100%;
+  top:0;left:0;
+  pointer-events:none;
+}
+.rose-rain span{
+  position:absolute;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-10vh);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+
+.container{
+  position:relative;
+  text-align:center;
+  top:20vh;
+  z-index:2;
+}
+
+button{
+  margin-top:30px;
+  padding:15px 40px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(90deg,#ff0000,#00ccff);
+  color:white;
+  cursor:pointer;
+}
+
+/* carta */
+.letter{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:85%;max-width:400px;
+  background:#0a0a0a;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:
+    -10px 0 30px rgba(0,200,255,0.4),
+     10px 0 30px rgba(255,0,0,0.4);
+  transition:.4s;
+  z-index:5;
+}
+.letter.show{transform:translate(-50%,-50%) scale(1)}
+
+</style></head>
+<body><div class="rose-rain" id="rain"></div><div class="container">
+  <h1>Entre nós dois...</h1>
+  <button id="btn">abrir</button>
+</div><div class="letter" id="letter">
+  <p id="text"></p>
+</div><script>
+
+const btn = document.getElementById('btn')
+const letter = document.getElementById('letter')
+const textEl = document.getElementById('text')
+
+btn.addEventListener('click', ()=>{
+  letter.classList.add('show')
+  startTyping()
+})
+
+const message = `Eu amo muito você no seu jeito,
+nas coisas pequenas que você nem percebe,
+mas que pra mim significam tudo.
+
+É ali que eu me perco e, ao mesmo tempo,
+é ali que eu me encontro.
+
+Eu não quero mudar nada em você.
+
+Só quero ficar… perto, com calma,
+sentindo cada pedacinho teu.
+
+Porque você não é só alguém que eu amo.
+
+você é alguém que eu escolho,
+todos os dias.
+
+como a minha música favorita,
+aquela que eu deixaria tocar pra sempre,
+só pra nunca te perder dentro de mim.`
+
+let i = 0
+let typing = false
+
+function startTyping(){
+  if(typing) return
+  typing = true
+  textEl.innerHTML = ""
+  i = 0
+
+  function type(){
+    if(i < message.length){
+      textEl.innerHTML += message.charAt(i)
+      i++
+      setTimeout(type, 30)
+    }
+  }
+
+  type()
+}
+
+/* chuva funcionando garantido */
+function createRain(){
+  const rain = document.getElementById('rain')
+
+  for(let i=0;i<100;i++){
+    const el = document.createElement('span')
+    el.innerHTML = Math.random() > 0.5 ? '🌹' : '🤍'
+    el.style.left = Math.random()*100 + 'vw'
+    el.style.animationDuration = (2 + Math.random()*4) + 's'
+    el.style.animationDelay = Math.random()*5 + 's'
+    rain.appendChild(el)
+  }
+}
+
+createRain()
+
+</script></body>
+</html>
